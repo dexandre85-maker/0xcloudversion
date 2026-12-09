@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0x | Market Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:#0e1520;--line:#263448;--muted:#8c9aaf;--text:#edf2f8;--blue:#8acbff;--green:#20c997;--red:#f16b7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17283b 0%,#070b12 48%);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif}
+header{position:relative;height:82px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c2939;background:#080e17}
+.brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:190px;height:66px;color:#d9dde2}.brand-logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 5px rgba(210,216,224,.10))}.status{margin-left:auto;font-size:11px;color:#aeb6c0;letter-spacing:1.4px}
+main{max-width:1600px;margin:auto;padding:22px 24px 38px}.top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px;align-items:stretch}.bottom{display:grid;grid-template-columns:calc(50% - 18px) 50%;gap:18px;margin-top:18px}
+.panel{background:linear-gradient(145deg,#111a27,#0b111b);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 12px 35px #0003}
+h2{font-size:16px;margin:0 0 14px;font-weight:700;letter-spacing:.2px}.sub{color:var(--muted);font-size:11px;margin:-7px 0 12px}
+#chart{height:500px;min-height:500px}.robot-area{height:190px;display:flex;justify-content:center;align-items:center}
+.bot{position:relative;width:126px;height:145px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px #0006)}
+.head{position:absolute;top:18px;left:7px;width:112px;height:94px;border-radius:42px 42px 35px 35px;background:linear-gradient(145deg,#f7f9fc,#b8c2cf 55%,#7f8c9c);border:2px solid #e5ebf2}
+.ear{position:absolute;top:52px;width:13px;height:35px;border-radius:8px;background:linear-gradient(90deg,#68788b,#e4eaf0)}
+.ear.left{left:0}.ear.right{right:0}
+.body{position:absolute;left:25px;top:106px;width:76px;height:38px;border-radius:23px 23px 16px 16px;background:linear-gradient(145deg,#e9eef4,#8795a5);border:1px solid #f4f7fb}
+.core{position:absolute;left:53px;top:117px;width:22px;height:16px;border-radius:50%;background:#8acbff;box-shadow:0 0 15px #62baff}
+.face{position:absolute;inset:15px 13px 17px;border-radius:30px;background:linear-gradient(145deg,#101c2c,#07101d);display:flex;align-items:center;justify-content:center;gap:18px}
+.eye{width:15px;height:23px;border-radius:50%;background:#8fd0ff;box-shadow:0 0 12px #5abaff;animation:blink 5s infinite}
+.mouth{position:absolute;bottom:12px;width:19px;height:4px;border-radius:5px;background:#7dbfff}
+.antenna{position:absolute;left:60px;top:0;width:7px;height:22px;background:#cbd5e1;border-radius:8px}.antenna:after{content:"";position:absolute;top:-7px;left:-4px;width:15px;height:15px;border-radius:50%;background:#b8d9ff;box-shadow:0 0 14px #83baff}
+.robot-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#6a9ddc33,transparent 70%)}
+.bubble{position:relative;max-width:390px;min-height:76px;margin:0 auto 10px;padding:13px 16px;color:#f3f7fc;background:linear-gradient(145deg,#172436,#101925);border:1px solid #6b87a8;border-left:4px solid var(--blue);border-radius:5px 17px 17px 17px;line-height:1.65;font-size:13px;box-shadow:0 6px 20px #0005}.bubble:before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;background:#172436;border-left:1px solid #6b87a8;border-top:1px solid #6b87a8;transform:translateX(-50%) rotate(45deg)}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.metric{padding:12px;background:#0a111b;border:1px solid #243247;border-radius:10px}.metric small{color:var(--muted);display:block}.metric strong{font-size:17px;display:block;margin-top:5px}
+.gauge{text-align:center;padding:12px}.gauge svg{width:min(100%,250px)}.gvalue{font-size:34px;font-weight:800}.muted{color:var(--muted)}
+.pressure{display:flex;height:12px;overflow:hidden;border-radius:20px;background:#273244;margin:12px 0 5px}.buybar{background:#20a77d}.sellbar{background:#bd5264}.pressure-label{display:flex;justify-content:space-between;font-size:11px}
+#bubbles{height:310px;width:100%;display:block}.livebox{background:#111c2a;border:1px solid #263448;border-radius:12px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.livebox strong{font-size:18px}.links{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 20px}.links a,.news a{color:#9dcfff;text-decoration:none}.links a:hover,.news a:hover{text-decoration:underline}
+.news{display:grid;gap:10px}.news-item{padding:10px 12px;border:1px solid #233247;border-radius:9px;background:#0b121d}.news-item small{color:var(--muted)}
+#calendar{height:320px}.sponsored-wrap{display:flex;justify-content:center;margin-top:22px}.sponsored{width:min(100%,650px);min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 18px;background:linear-gradient(135deg,#101722,#0b111b);border:1px solid #263448;border-radius:14px}
+.sponsored .tag{font-size:10px;letter-spacing:2.5px;font-weight:700;color:#7f8da3;margin-bottom:12px}.sponsor-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:330px}.sponsor-logo{display:block;width:100%;height:auto;max-height:78px;object-fit:contain;opacity:.5;transition:opacity .2s ease}.sponsor-link:hover .sponsor-logo{opacity:.65}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@media(max-width:1000px){.top{grid-template-columns:1fr 1fr}.chart-panel{grid-column:1/-1}}@media(max-width:700px){header{padding:0 16px}.status{display:none}main{padding:14px}.top,.bottom{grid-template-columns:1fr}.chart-panel{grid-column:auto}#chart{height:390px;min-height:390px}}
+
+.trade-panel{margin-top:18px}
+.trade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trade-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.trade-controls select,.trade-controls button{background:#0a111b;color:#eaf0f7;border:1px solid #314158;border-radius:8px;padding:9px 11px;font:inherit}
+.trade-controls button{cursor:pointer;background:#172638}
+.trade-signal{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid #2a3a50;border-radius:12px;background:#0a111b;margin:12px 0}
+.trade-signal strong{font-size:25px;letter-spacing:1px}
+.trade-signal.buy{border-color:#207b61;background:linear-gradient(110deg,#10271f,#0a111b)}
+.trade-signal.short{border-color:#874653;background:linear-gradient(110deg,#2a151c,#0a111b)}
+.trade-signal.wait{border-color:#4b5362}
+.trade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trade-card{padding:12px;background:#0a111b;border:1px solid #243247;border-radius:10px;min-width:0}
+.trade-card small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.trade-card b{font-size:15px;overflow-wrap:anywhere}
+.tf-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.tf-table th,.tf-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #243247}
+.tf-table th{color:#9ba9bc;font-weight:600}
+.trade-note{color:#9ba8ba;font-size:11px;line-height:1.6;margin-top:12px}
+.trade-loading{color:#a9b5c5;font-size:12px}
+@media(max-width:700px){.trade-grid{grid-template-columns:1fr 1fr}.trade-signal{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img class="brand-logo" src="/0xmwy_silver_octopus_logo.png" alt="market intelligence"></div><div class="status">LIVE MARKET DATA</div></header>
+<main>
+ <section class="top">
+  <article class="panel chart-panel"><h2>◉ Live Chart</h2><div class="sub">TradingView · pilih simbol langsung dari toolbar chart</div><div id="chart"></div></article>
+  <article class="panel"><h2>◎ AI Agent</h2><div class="robot-area"><div class="robot-glow"></div><div class="bot"><div class="antenna"></div><div class="ear left"></div><div class="ear right"></div><div class="head"><div class="face"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></div></div><div class="body"></div><div class="core"></div></div></div><div class="bubble" id="aiText">Menganalisis kondisi market...</div></article>
+  <article class="panel"><h2>◍ Fear and Greed</h2><div class="gauge" id="fear"><div class="muted">CRYPTO MARKET SENTIMENT</div><p class="muted">Loading...</p></div></article>
+ </section>
+ <section class="bottom">
+  <article class="panel"><h2>◌ Transaction Bubble</h2><div class="sub" id="pairCaption">Recent trades · Kraken public market data · BTCUSD</div><div class="metric-row"><div class="metric"><small>Aggressive Buy volume</small><strong id="buyTotal">—</strong></div><div class="metric"><small>Aggressive Sell volume</small><strong id="sellTotal">—</strong></div></div><div class="pressure"><div class="buybar" id="buybar"></div><div class="sellbar" id="sellbar"></div></div><div class="pressure-label"><span id="buyPct">BUY —</span><span id="sellPct">SELL —</span></div><canvas id="bubbles"></canvas></article>
+  <article class="panel"><h2>⊙ Live & News</h2><div class="sub">Siaran langsung resmi dan kalender ekonomi</div><h3>Live News</h3><div id="live" class="livebox"><strong>Saat ini tidak ada live news</strong><small class="muted">Memeriksa siaran langsung resmi...</small></div><h3>Official live sources</h3><div class="links"><a href="https://www.youtube.com/@federalreserve/streams" target="_blank" rel="noopener">Federal Reserve</a><a href="https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a><a href="https://www.boj.or.jp/en/about/press/" target="_blank" rel="noopener">Bank of Japan</a></div><h3>News Calendar</h3><div class="sub">Kalender event ekonomi dan jadwal market</div><div id="calendar"></div></article>
+ </section>
+
+ <section class="panel trade-panel">
+  <div class="trade-head">
+   <div><h2>⌁ Buy / Short Assistant</h2><div class="sub">Multi-timeframe technical analysis · manual decision support</div></div>
+   <div class="trade-controls">
+    <select id="tradePair" aria-label="Trading pair"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="XRPUSDT">XRP / USDT</option></select>
+    <button id="runTrade" type="button">Analyze market</button>
+   </div>
+  </div>
+  <div id="tradeStatus" class="trade-loading">Pilih pair lalu tekan Analyze market.</div>
+  <div id="tradeResult" hidden>
+   <div id="tradeSignal" class="trade-signal wait"><div><small class="muted">CURRENT SETUP</small><br><strong id="tradeSignalText">WAIT</strong><div id="tradeReason" class="muted" style="font-size:12px;margin-top:5px"></div></div><div style="text-align:right"><small class="muted">Last price</small><br><b id="tradePrice">—</b></div></div>
+   <div class="trade-grid">
+    <div class="trade-card"><small>Reference entry</small><b id="tradeEntry">—</b></div>
+    <div class="trade-card"><small>Stop loss reference</small><b id="tradeStop">—</b></div>
+    <div class="trade-card"><small>Target (2R)</small><b id="tradeTarget">—</b></div>
+    <div class="trade-card"><small>RSI · 1H</small><b id="tradeRsi">—</b></div>
+    <div class="trade-card"><small>Trend alignment</small><b id="tradeAlign">—</b></div>
+    <div class="trade-card"><small>Risk / reward</small><b>1 : 2</b></div>
+   </div>
+   <table class="tf-table"><thead><tr><th>Timeframe</th><th>Trend</th><th>RSI</th><th>MACD</th></tr></thead><tbody id="tradeRows"></tbody></table>
+   <div id="tradeCaution" class="trade-note"></div>
+  </div>
+ </section>
+ <div class="sponsored-wrap"><div class="sponsored"><div class="tag">SPONSORED</div><a class="sponsor-link" href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer"><img class="sponsor-logo" src="/coingecko_sponsor_logo.png" alt="CoinGecko"></a></div></div>
+</main>
+<script src="https://s3.tradingview.com/tv.js">
+// Buy/Short Assistant: public Binance candles; calculations run locally in the browser.
+const tradeIntervals=[["15m","15m"],["1h","1h"],["4h","4h"]];
+function ema(values,period){let k=2/(period+1),out=[],v=values[0];for(let i=0;i<values.length;i++){v=i===0?values[i]:values[i]*k+v*(1-k);out.push(v)}return out}
+function calcRsi(values,period=14){if(values.length<=period)return 50;let gains=0,losses=0;for(let i=1;i<=period;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d}let ag=gains/period,al=losses/period;for(let i=period+1;i<values.length;i++){let d=values[i]-values[i-1];ag=(ag*(period-1)+Math.max(0,d))/period;al=(al*(period-1)+Math.max(0,-d))/period}return al===0?100:100-(100/(1+ag/al))}
+async function fetchTf(pair,interval){const u=`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(pair)}&interval=${interval}&limit=220`;const r=await fetch(u);if(!r.ok)throw new Error(`Data ${interval} unavailable (${r.status})`);return (await r.json()).map(k=>({time:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]}))}
+function analyzeCandles(c){
+ const closes=c.map(x=>x.close),last=closes.at(-1),e20=ema(closes,20).at(-1),e50=ema(closes,50).at(-1),e200=ema(closes,200).at(-1);
+ const rsi=calcRsi(closes),m=ema(closes,12),s=ema(closes,26),macd=m.map((v,i)=>v-s[i]),signal=ema(macd,9),hist=macd.at(-1)-signal.at(-1);
+ const trend=last>e20&&e20>e50&&e50>e200?"BULLISH":last<e20&&e20<e50&&e50<e200?"BEARISH":"MIXED";
+ const momentum=hist>0?"BULLISH":hist<0?"BEARISH":"NEUTRAL";
+ return {last,rsi,trend,momentum,hist,e20,e50,e200,high:Math.max(...c.slice(-20).map(x=>x.high)),low:Math.min(...c.slice(-20).map(x=>x.low))};
+}
+function fmtPrice(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:n<1?6:2})}
+async function runTradeAnalysis(){
+ const pair=$("tradePair").value,btn=$("runTrade");btn.disabled=true;btn.textContent="Analyzing…";$("tradeStatus").textContent="Mengambil candle 15m, 1h, dan 4h…";$("tradeResult").hidden=true;
+ try{
+  const data=await Promise.all(tradeIntervals.map(async t=>({tf:t[0],candles:await fetchTf(pair,t[1])})));
+  const a=data.map(x=>({tf:x.tf,...analyzeCandles(x.candles)}));
+  const bull=a.filter(x=>x.trend==="BULLISH").length,bear=a.filter(x=>x.trend==="BEARISH").length;
+  const macdBull=a.filter(x=>x.momentum==="BULLISH").length,macdBear=a.filter(x=>x.momentum==="BEARISH").length;
+  const one=a.find(x=>x.tf==="1h"),four=a.find(x=>x.tf==="4h"),fifteen=a.find(x=>x.tf==="15m");
+  let signal="WAIT",reason="Timeframe belum searah; tunggu konfirmasi.";
+  if(bull===3&&macdBull>=2&&one.rsi>=45&&one.rsi<=68){signal="BUY";reason="Tren bullish selaras di 15m, 1h, dan 4h; momentum mendukung."}
+  else if(bear===3&&macdBear>=2&&one.rsi>=32&&one.rsi<=55){signal="SHORT";reason="Tren bearish selaras di 15m, 1h, dan 4h; momentum mendukung."}
+  const price=one.last,rangeLow=Math.min(...data.find(x=>x.tf==="1h").candles.slice(-20).map(x=>x.low)),rangeHigh=Math.max(...data.find(x=>x.tf==="1h").candles.slice(-20).map(x=>x.high));
+  let entry=price,stop=signal==="BUY"?rangeLow:signal==="SHORT"?rangeHigh:null,target=signal==="BUY"?entry+(entry-stop)*2:signal==="SHORT"?entry-(stop-entry)*2:null;
+  if(signal==="BUY"&&stop>=entry||signal==="SHORT"&&stop<=entry){signal="WAIT";reason="Struktur stop-loss tidak valid; tunggu setup baru.";stop=null;target=null}
+  $("tradeSignal").className="trade-signal "+(signal==="BUY"?"buy":signal==="SHORT"?"short":"wait");
+  $("tradeSignalText").textContent=signal;$("tradeReason").textContent=reason;$("tradePrice").textContent=fmtPrice(price);
+  $("tradeEntry").textContent=fmtPrice(entry);$("tradeStop").textContent=stop?fmtPrice(stop):"—";$("tradeTarget").textContent=target?fmtPrice(target):"—";
+  $("tradeRsi").textContent=one.rsi.toFixed(1);$("tradeAlign").textContent=`${bull} bullish / ${bear} bearish`;
+  $("tradeRows").innerHTML=a.map(x=>`<tr><td>${x.tf}</td><td style="color:${x.trend==="BULLISH"?"#20c997":x.trend==="BEARISH"?"#f16b7d":"#aab4c3"}">${x.trend}</td><td>${x.rsi.toFixed(1)}</td><td>${x.momentum}</td></tr>`).join("");
+  $("tradeCaution").textContent=`Pair ${pair} · Data candle Binance publik · diperbarui ${new Date().toLocaleTimeString()}. Level entry/SL/target adalah referensi teknikal, bukan instruksi order. WAIT berarti belum ada konfluensi cukup.`;
+  $("tradeResult").hidden=false;$("tradeStatus").textContent="Analisis selesai.";
+ }catch(e){$("tradeStatus").textContent="Gagal mengambil data: "+e.message+". Coba lagi beberapa saat."}
+ finally{btn.disabled=false;btn.textContent="Analyze market"}
+}
+$("runTrade").addEventListener("click",runTradeAnalysis);
+</script>
+<script>
+const $=id=>document.getElementById(id);
+
+new TradingView.widget({container_id:"chart",autosize:true,symbol:"BINANCE:BTCUSDT",interval:"15",timezone:"Asia/Jakarta",theme:"dark",style:"1",locale:"en",enable_publishing:false,allow_symbol_change:true,hide_side_toolbar:true,hide_legend:false,save_image:false,support_host:"https://www.tradingview.com"});
+const advice=[
+"Market belum ngasih setup yang jelas. Mending tunggu daripada maksa entry.",
+"Pantau breadth market: apakah mayoritas aset ikut menguat atau hanya BTC?",
+"Jangan kejar candle hijau. Tunggu volume dan penutupan candle mengonfirmasi arah.",
+"Kalau BTC bergerak tajam, cek apakah altcoin ikut mengonfirmasi atau justru melemah.",
+"Perhatikan support dan resistance terdekat. Hindari entry tanpa rencana invalidasi.",
+"Volatilitas naik? Kecilkan risiko dan hindari keputusan karena FOMO.",
+"Breakout yang sehat perlu volume. Waspadai false breakout dan retest yang gagal.",
+"Bandingkan kekuatan aset dengan BTC sebelum mengambil keputusan."
+];
+let aiIndex=0;
+function rotateAI(){
+ const el=$("aiText"); const msg=advice[aiIndex++%advice.length];
+ el.innerHTML='<span class="typing"><i></i><i></i><i></i></span><div class="message"></div>';
+ const dots=el.querySelector(".typing"), out=el.querySelector(".message");
+ dots.style.cssText="display:flex;gap:5px;height:17px;margin-bottom:5px";
+ dots.innerHTML="<i></i><i></i><i></i>";
+ dots.querySelectorAll("i").forEach((d,i)=>d.style.cssText=`width:6px;height:6px;border-radius:50%;background:#9bcfff;animation:dot 1s infinite ease-in-out;animation-delay:${i*.16}s`);
+ let n=0;setTimeout(()=>{dots.remove();const timer=setInterval(()=>{out.textContent=msg.slice(0,++n);if(n>=msg.length)clearInterval(timer)},24)},650);
+}
+rotateAI();setInterval(rotateAI,8000);
+async function loadFear(){
+ try{const d=await fetch("/api/fear-greed").then(r=>r.json());const v=+d.value;const cls=d.value_classification||"Unavailable";const angle=Math.PI-(Math.PI*v/100),x=120+78*Math.cos(angle),y=120-78*Math.sin(angle);
+ $("fear").innerHTML=`<div class="muted" style="letter-spacing:2px">CRYPTO MARKET SENTIMENT</div><svg viewBox="0 0 240 145"><path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#263246" stroke-width="17" stroke-linecap="round"/><path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="url(#fg)" stroke-width="17" stroke-linecap="round"/><defs><linearGradient id="fg"><stop stop-color="#d95757"/><stop offset=".5" stop-color="#d6b34f"/><stop offset="1" stop-color="#35b987"/></linearGradient></defs><line x1="120" y1="120" x2="${x}" y2="${y}" stroke="#f4f6fa" stroke-width="4"/><circle cx="120" cy="120" r="8" fill="#f4f6fa"/><text x="20" y="141" fill="#aab3c2" font-size="10">0</text><text x="120" y="17" fill="#aab3c2" font-size="10" text-anchor="middle">50</text><text x="220" y="141" fill="#aab3c2" font-size="10" text-anchor="end">100</text></svg><div class="gvalue">${v}<span style="font-size:18px;color:#9aa5b5"> / 100</span></div><div style="font-weight:650;margin-top:5px">${cls}</div><small class="muted">Data by Alternative.me</small>`;
+ }catch{$("fear").innerHTML='<p class="muted">Fear & Greed data temporarily unavailable.</p>'}
+}
+const pairs={BTCUSDT:"XBTUSD",ETHUSDT:"ETHUSD",SOLUSDT:"SOLUSD",XRPUSDT:"XRPUSD",BNBUSDT:"BNBUSD",ADAUSDT:"ADAUSD",DOGEUSDT:"XDGUSD",LINKUSDT:"LINKUSD",AVAXUSDT:"AVAXUSD",DOTUSDT:"DOTUSD"};
+let tradeData=[];
+async function loadTrades(){
+ try{const d=await fetch("/api/trades?pair=XBTUSD").then(r=>r.json());tradeData=(d.trades||[]).slice(-24).map(t=>({side:t[3]==="b"?"BUY":"SELL",amount:+t[0]*+t[1]}));const buy=tradeData.filter(t=>t.side==="BUY").reduce((a,b)=>a+b.amount,0),sell=tradeData.filter(t=>t.side==="SELL").reduce((a,b)=>a+b.amount,0),total=buy+sell,bp=total?buy/total*100:50,sp=100-bp;
+ $("buyTotal").textContent="$"+buy.toLocaleString("en-US",{maximumFractionDigits:2});$("sellTotal").textContent="$"+sell.toLocaleString("en-US",{maximumFractionDigits:2});$("buybar").style.width=bp+"%";$("sellbar").style.width=sp+"%";$("buyPct").textContent="BUY "+bp.toFixed(1)+"%";$("sellPct").textContent="SELL "+sp.toFixed(1)+"%";updateBubbleData(tradeData);
+ }catch{}
+}
+let bubbleCanvasState={width:0,height:0,dpr:1,balls:[],last:0,raf:0};
+function updateBubbleData(trades){
+ const s=bubbleCanvasState,c=$("bubbles");
+ const rect=c.getBoundingClientRect();
+ s.dpr=Math.min(window.devicePixelRatio||1,2);
+ s.width=Math.max(280,rect.width);s.height=Math.max(250,rect.height);
+ c.width=s.width*s.dpr;c.height=s.height*s.dpr;
+ const ctx=c.getContext("2d");ctx.setTransform(s.dpr,0,0,s.dpr,0,0);
+ const maxAmount=Math.max(1,...trades.map(t=>t.amount));
+ s.balls=trades.map((t,i)=>{
+   const radius=Math.max(17,Math.min(43,17+Math.sqrt(t.amount/maxAmount)*26));
+   const a=(Math.PI*2*i)/Math.max(1,trades.length);
+   const orbit=Math.min(s.width,s.height)*(.19+((i%4)*.035));
+   return {side:t.side,amount:t.amount,r:radius,
+     x:s.width/2+Math.cos(a)*orbit,y:s.height/2+Math.sin(a)*orbit*.72,
+     vx:Math.cos(a+1)*(.12+(i%3)*.04),vy:Math.sin(a+1)*(.12+(i%4)*.035),
+     phase:a,speed:.00022+(i%5)*.000035,orbit:orbit};
+ });
+ s.last=0;
+ if(!s.raf)s.raf=requestAnimationFrame(drawAnimatedBubbles);
+}
+function drawAnimatedBubbles(ts){
+ const s=bubbleCanvasState,c=$("bubbles"),ctx=c.getContext("2d");
+ if(!s.last)s.last=ts;
+ const dt=Math.min(2,(ts-s.last)/16.67);s.last=ts;
+ ctx.clearRect(0,0,s.width,s.height);
+ // Same subtle orbit rings and soft-repulsion animation as the Streamlit v13 panel.
+ ctx.save();ctx.strokeStyle="rgba(119,143,173,.12)";ctx.lineWidth=1;
+ for(let k=1;k<=3;k++){
+   ctx.beginPath();
+   ctx.ellipse(s.width/2,s.height/2,Math.min(s.width,s.height)*(.12+k*.085),
+     Math.min(s.width,s.height)*(.09+k*.065),0,0,Math.PI*2);
+   ctx.stroke();
+ }
+ ctx.restore();
+ for(let i=0;i<s.balls.length;i++){
+   for(let j=i+1;j<s.balls.length;j++){
+     const a=s.balls[i],b=s.balls[j],dx=b.x-a.x,dy=b.y-a.y;
+     const dist=Math.max(1,Math.hypot(dx,dy)),min=a.r+b.r+5;
+     if(dist<min){
+       const push=(min-dist)*.012,ux=dx/dist,uy=dy/dist;
+       a.vx-=ux*push;a.vy-=uy*push;b.vx+=ux*push;b.vy+=uy*push;
+     }
+   }
+ }
+ for(const b of s.balls){
+   b.phase+=b.speed*dt*60;
+   const cx=s.width/2+Math.cos(b.phase*.43)*s.width*.025;
+   const cy=s.height/2+Math.sin(b.phase*.51)*s.height*.025;
+   const targetX=cx+Math.cos(b.phase)*b.orbit;
+   const targetY=cy+Math.sin(b.phase)*b.orbit*.68;
+   b.vx+=(targetX-b.x)*.0008*dt;b.vy+=(targetY-b.y)*.0008*dt;
+   b.vx*=.992;b.vy*=.992;b.x+=b.vx*dt*2.2;b.y+=b.vy*dt*2.2;
+   const pad=b.r+3;
+   if(b.x<pad){b.x=pad;b.vx=Math.abs(b.vx)}
+   if(b.x>s.width-pad){b.x=s.width-pad;b.vx=-Math.abs(b.vx)}
+   if(b.y<pad){b.y=pad;b.vy=Math.abs(b.vy)}
+   if(b.y>s.height-pad){b.y=s.height-pad;b.vy=-Math.abs(b.vy)}
+   const buy=b.side==="BUY",fill=buy?"rgba(20,122,90,.92)":"rgba(150,62,75,.94)";
+   ctx.save();ctx.shadowColor=buy?"rgba(35,210,155,.24)":"rgba(230,85,105,.22)";
+   ctx.shadowBlur=14;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+   ctx.fillStyle=fill;ctx.fill();ctx.shadowBlur=0;
+   ctx.strokeStyle="rgba(255,255,255,.32)";ctx.lineWidth=1;ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.font="700 10px Arial";ctx.fillText(b.side,b.x,b.y-5);
+   ctx.font="10px Arial";
+   const value=b.amount>=1000?"$"+(b.amount/1000).toFixed(1)+"k":"$"+Math.round(b.amount);
+   ctx.fillText(value,b.x,b.y+8);ctx.restore();
+ }
+ s.raf=requestAnimationFrame(drawAnimatedBubbles);
+}
+function resizeBubbleField(){
+ const s=bubbleCanvasState;
+ if(s.balls.length)updateBubbleData(s.balls.map(b=>({side:b.side,amount:b.amount})));
+}
+window.addEventListener("resize",resizeBubbleField);
+async function loadLive(){try{const d=await fetch("/api/live").then(r=>r.json());if(d.live){$("live").innerHTML=`<div style="width:100%;text-align:left"><div style="color:#f87171;font-weight:800;margin-bottom:8px">● LIVE · ${d.source}</div><div style="aspect-ratio:16/9"><iframe title="Official live news" src="https://www.youtube-nocookie.com/embed/${d.videoId}" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div></div>`;}}catch{}}
+async function loadNews(){try{const items=await fetch("/api/news").then(r=>r.json());if(Array.isArray(items)&&items.length){const el=document.createElement("div");el.className="news";el.innerHTML=items.slice(0,5).map(n=>`<div class="news-item"><a href="${n.link}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><br><small>${escapeHtml(n.source)} · ${escapeHtml(n.date)}</small></div>`).join("");$("live").after(el);}}catch{}}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+loadFear();loadTrades();loadLive();loadNews();setInterval(loadFear,60000);setInterval(loadTrades,15000);setInterval(loadLive,90000);
+const cal=document.createElement("script");cal.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";cal.async=true;cal.innerHTML=JSON.stringify({colorTheme:"dark",isTransparent:true,width:"100%",height:"300",locale:"en",importanceFilter:"-1,0,1",countryFilter:"us,eu,jp,gb"});$("calendar").appendChild(cal);
+
+// Buy/Short Assistant: public Binance candles; calculations run locally in the browser.
+const tradeIntervals=[["15m","15m"],["1h","1h"],["4h","4h"]];
+function ema(values,period){let k=2/(period+1),out=[],v=values[0];for(let i=0;i<values.length;i++){v=i===0?values[i]:values[i]*k+v*(1-k);out.push(v)}return out}
+function calcRsi(values,period=14){if(values.length<=period)return 50;let gains=0,losses=0;for(let i=1;i<=period;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d}let ag=gains/period,al=losses/period;for(let i=period+1;i<values.length;i++){let d=values[i]-values[i-1];ag=(ag*(period-1)+Math.max(0,d))/period;al=(al*(period-1)+Math.max(0,-d))/period}return al===0?100:100-(100/(1+ag/al))}
+async function fetchTf(pair,interval){const u=`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(pair)}&interval=${interval}&limit=220`;const r=await fetch(u);if(!r.ok)throw new Error(`Data ${interval} unavailable (${r.status})`);return (await r.json()).map(k=>({time:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]}))}
+function analyzeCandles(c){
+ const closes=c.map(x=>x.close),last=closes.at(-1),e20=ema(closes,20).at(-1),e50=ema(closes,50).at(-1),e200=ema(closes,200).at(-1);
+ const rsi=calcRsi(closes),m=ema(closes,12),s=ema(closes,26),macd=m.map((v,i)=>v-s[i]),signal=ema(macd,9),hist=macd.at(-1)-signal.at(-1);
+ const trend=last>e20&&e20>e50&&e50>e200?"BULLISH":last<e20&&e20<e50&&e50<e200?"BEARISH":"MIXED";
+ const momentum=hist>0?"BULLISH":hist<0?"BEARISH":"NEUTRAL";
+ return {last,rsi,trend,momentum,hist,e20,e50,e200,high:Math.max(...c.slice(-20).map(x=>x.high)),low:Math.min(...c.slice(-20).map(x=>x.low))};
+}
+function fmtPrice(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:n<1?6:2})}
+async function runTradeAnalysis(){
+ const pair=$("tradePair").value,btn=$("runTrade");btn.disabled=true;btn.textContent="Analyzing…";$("tradeStatus").textContent="Mengambil candle 15m, 1h, dan 4h…";$("tradeResult").hidden=true;
+ try{
+  const data=await Promise.all(tradeIntervals.map(async t=>({tf:t[0],candles:await fetchTf(pair,t[1])})));
+  const a=data.map(x=>({tf:x.tf,...analyzeCandles(x.candles)}));
+  const bull=a.filter(x=>x.trend==="BULLISH").length,bear=a.filter(x=>x.trend==="BEARISH").length;
+  const macdBull=a.filter(x=>x.momentum==="BULLISH").length,macdBear=a.filter(x=>x.momentum==="BEARISH").length;
+  const one=a.find(x=>x.tf==="1h"),four=a.find(x=>x.tf==="4h"),fifteen=a.find(x=>x.tf==="15m");
+  let signal="WAIT",reason="Timeframe belum searah; tunggu konfirmasi.";
+  if(bull===3&&macdBull>=2&&one.rsi>=45&&one.rsi<=68){signal="BUY";reason="Tren bullish selaras di 15m, 1h, dan 4h; momentum mendukung."}
+  else if(bear===3&&macdBear>=2&&one.rsi>=32&&one.rsi<=55){signal="SHORT";reason="Tren bearish selaras di 15m, 1h, dan 4h; momentum mendukung."}
+  const price=one.last,rangeLow=Math.min(...data.find(x=>x.tf==="1h").candles.slice(-20).map(x=>x.low)),rangeHigh=Math.max(...data.find(x=>x.tf==="1h").candles.slice(-20).map(x=>x.high));
+  let entry=price,stop=signal==="BUY"?rangeLow:signal==="SHORT"?rangeHigh:null,target=signal==="BUY"?entry+(entry-stop)*2:signal==="SHORT"?entry-(stop-entry)*2:null;
+  if(signal==="BUY"&&stop>=entry||signal==="SHORT"&&stop<=entry){signal="WAIT";reason="Struktur stop-loss tidak valid; tunggu setup baru.";stop=null;target=null}
+  $("tradeSignal").className="trade-signal "+(signal==="BUY"?"buy":signal==="SHORT"?"short":"wait");
+  $("tradeSignalText").textContent=signal;$("tradeReason").textContent=reason;$("tradePrice").textContent=fmtPrice(price);
+  $("tradeEntry").textContent=fmtPrice(entry);$("tradeStop").textContent=stop?fmtPrice(stop):"—";$("tradeTarget").textContent=target?fmtPrice(target):"—";
+  $("tradeRsi").textContent=one.rsi.toFixed(1);$("tradeAlign").textContent=`${bull} bullish / ${bear} bearish`;
+  $("tradeRows").innerHTML=a.map(x=>`<tr><td>${x.tf}</td><td style="color:${x.trend==="BULLISH"?"#20c997":x.trend==="BEARISH"?"#f16b7d":"#aab4c3"}">${x.trend}</td><td>${x.rsi.toFixed(1)}</td><td>${x.momentum}</td></tr>`).join("");
+  $("tradeCaution").textContent=`Pair ${pair} · Data candle Binance publik · diperbarui ${new Date().toLocaleTimeString()}. Level entry/SL/target adalah referensi teknikal, bukan instruksi order. WAIT berarti belum ada konfluensi cukup.`;
+  $("tradeResult").hidden=false;$("tradeStatus").textContent="Analisis selesai.";
+ }catch(e){$("tradeStatus").textContent="Gagal mengambil data: "+e.message+". Coba lagi beberapa saat."}
+ finally{btn.disabled=false;btn.textContent="Analyze market"}
+}
+$("runTrade").addEventListener("click",runTradeAnalysis);
+</script>
+</body></html>
