@@ -85,7 +85,7 @@ export default {
    if (url.pathname === "/api/access/check") return json({authorized:await hasSession(request,env)});
    if (url.pathname === "/api/access/logout" && request.method === "POST") {
     const token=cookieValue(request,ACCESS_COOKIE); if(token&&env.DB) await env.DB.prepare("DELETE FROM access_sessions WHERE token_hash=?").bind(await sha256(token)).run();
-    return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Set-Cookie":`${ACCESS_COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0","Cache-Control":"no-store"}});
+    return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Set-Cookie":`${ACCESS_COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`,"Cache-Control":"no-store"}});
    }
    // Protect dashboard, static assets and every existing API route
    if (!(await hasSession(request,env))) {
